@@ -1,0 +1,37 @@
+name: Multiple Jobs in GitHub Actions
+
+on: push
+
+jobs:
+    build_job:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Install Cowsay Package
+          run: sudo apt-get install cowsay -y
+        
+        - name: Execute the Cowsay
+          run: cowsay -f dragon "Run for cover, I am a DRAGON...RAWR" >> dragon.txt
+
+        - name: Sleep for 30 seconds
+          run: sleep 30
+
+    test_job:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Sleep for 30 seconds
+          run: sleep 30
+
+        - name: Test File Exists
+          run: grep -i 'dragon' dragon.txt
+
+    deploy_job:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Sleep for 30 seconds
+          run: sleep 30
+
+        - name: Read File
+          run: cat dragon.ext
+
+        - name: deploy
+          run: echo deploying.....
