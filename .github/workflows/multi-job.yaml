@@ -40,7 +40,7 @@ jobs:
             name: dragon-text-file
 
         - name: Read File
-          run: cat dragon.ext
+          run: cat dragon.txt
 
         - name: deploy
           run: echo deploying.....
