@@ -12,8 +12,13 @@ jobs:
         - name: Welcome Message
           run: echo "My First GitHub Job"
 
-        - name: List Files
-          run: ls -a
+        - name: List & Read Files
+          run: |
+            ls -a
+            car README.md
         
-        - name: Read File
-          run: cat README.md
+        - name: Generate ASCII artwork 
+          run: cowsay -f dragon "Run for cover, I am a DRAGON...RAWR" >> dragon.txt
+        
+        # - name: Read File
+        #   run: cat README.md
