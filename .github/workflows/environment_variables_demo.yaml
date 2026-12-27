@@ -1,0 +1,27 @@
+name: Environment Variables in GitHub Actions
+
+on: push
+
+env:
+    CONTAINER_REGISTRY: docker.io
+    DOCKER_USERNAME: vikasjella26
+    IMAGE_NAME: ubuntu-latest
+
+jobs:
+    docker:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Docker Build
+          run: echo docker build -t ${{ env.CONTAINER_REGISTRY}}/$DOCKER_USERNAME/$IMAGE_NAME:latest
+
+        - name: Docker Login
+          env: 
+            DOCKER_PASSWORD: D0ck3r@132
+          run: echo docker login --username=$DOCKER_USERNAME --password=$DOCKER_PASSWORD
+
+    deploy:
+        needs: docker
+        runs-on: ubuntu-latest
+        steps: 
+        - name: Docker Run
+          run: echo docker run -d -p 8080:80 $CONTAINER_REGISTRY/$$DOCKER_USERNAME/$IMAGE_NAME: latest
