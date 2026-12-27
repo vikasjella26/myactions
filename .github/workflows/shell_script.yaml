@@ -1,0 +1,16 @@
+name: Shell Script in Github Actions
+
+on: push
+
+jobs:
+    shell_script:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Shell Script in Github Actions
+          uses: actions/checkout@v7
+        
+        - name: List Files
+          run: ls -lart
+
+        - name: Shell Script
+          run: ./script.sh
