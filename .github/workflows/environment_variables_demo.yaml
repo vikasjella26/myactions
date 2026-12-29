@@ -27,7 +27,7 @@ jobs:
         runs-on: ubuntu-latest
         concurrency:
             group: production-example
-            cancel-in-progress: true            
+            cancel-in-progress: false            
         steps: 
         - name: Docker Run
           run: |
