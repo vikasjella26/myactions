@@ -1,8 +1,8 @@
 name: Environment Variables in GitHub Actions
 
 on:
-    schedule:
-    - cron: '* * * * *'
+    #schedule:
+    #- cron: '* * * * *'
     
     # for manually running the workflow
     workflow_dispatch:
