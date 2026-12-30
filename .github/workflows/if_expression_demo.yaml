@@ -1,0 +1,33 @@
+name: Environment Variables in GitHub Actions
+
+on:
+    # for manually running the workflow
+    workflow_dispatch:
+    push:
+
+env:
+    CONTAINER_REGISTRY: docker.io
+    IMAGE_NAME: ubuntu-latest
+
+jobs:
+    docker:
+        runs-on: ubuntu-latest
+        steps:
+        - name: Docker Build
+          run: echo docker build -t ${{ env.CONTAINER_REGISTRY }}/${{ vars.DOCKER_USERNAME }}/$IMAGE_NAME:latest
+
+        - name: Docker Login
+          run: echo docker login --username=${{ vars.DOCKER_USERNAME }} --password=${{ secrets.DOCKER_PASSWORD }}
+
+    deploy:
+        needs: docker
+        runs-on: ubuntu-latest
+        concurrency:
+            group: production-example
+            cancel-in-progress: false            
+        steps: 
+        - name: Docker Run
+          timeout-minutes: 1
+          run: |
+            sleep 600
+            echo docker run -d -p 8080:80 $CONTAINER_REGISTRY/${{ vars.DOCKER_USERNAME }}/$IMAGE_NAME:latest
