@@ -20,7 +20,7 @@ jobs:
           run: echo docker login --username=${{ vars.DOCKER_USERNAME }} --password=${{ secrets.DOCKER_PASSWORD }}
 
     deploy:
-        if: github.ref == 'ref/heads/main'
+        if: github.ref == 'refs/heads/main'
         needs: docker
         runs-on: ubuntu-latest
         concurrency:
