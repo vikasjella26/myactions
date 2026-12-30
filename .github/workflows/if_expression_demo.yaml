@@ -1,4 +1,4 @@
-name: Environment Variables in GitHub Actions
+name: If Expression Demo
 
 on:
     # for manually running the workflow
@@ -20,6 +20,7 @@ jobs:
           run: echo docker login --username=${{ vars.DOCKER_USERNAME }} --password=${{ secrets.DOCKER_PASSWORD }}
 
     deploy:
+        if: github.ref == 'ref/heads/main'
         needs: docker
         runs-on: ubuntu-latest
         concurrency:
